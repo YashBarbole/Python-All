@@ -112,11 +112,17 @@ def move_zeroes(nums: List[int]) -> None:
 
 def two_sum_sorted(numbers: List[int], target: int) -> List[int]:
     """LC 167 (Medium). 1-indexed pair that sums to target in a sorted array."""
-    lo, hi = 0, len(numbers) - 1
+    lo, hi = 0, len(numbers) - 1  # initialize two pointers,
+    # lo at the start and hi at the end of the array what is len(numbers) - 1 (index of the last element in the array)
+    #  why use len(numbers) - 1 instead of len(numbers) (because array indices are 0-based)    why initlaized it here (to start the two-pointer approach for finding the target sum)
+    # loop until the two pointers meet
     while lo < hi:
         s = numbers[lo] + numbers[hi]
         if s == target:
-            return [lo + 1, hi + 1]
+            return [
+                lo + 1,
+                hi + 1,
+            ]  # what is this 1-indexed result as required by the problem
         if s < target:
             lo += 1
         else:
@@ -125,6 +131,8 @@ def two_sum_sorted(numbers: List[int], target: int) -> List[int]:
 
 
 def three_sum(nums: List[int]) -> List[List[int]]:
+    # explain approach first- sort the array, then use a two-pointer technique to find triplets that sum to zero, skipping duplicates to ensure uniqueness
+    # tell intuition first - we want to find all unique triplets that sum to zero, so we sort the array to make it easier to skip duplicates and use the two-pointer technique for the remaining two numbers.
     """LC 15 (Medium). All unique triplets that sum to zero."""
     nums.sort()
     res = []
@@ -143,14 +151,23 @@ def three_sum(nums: List[int]) -> List[List[int]]:
                 res.append([nums[i], nums[lo], nums[hi]])
                 lo += 1
                 hi -= 1
-                while lo < hi and nums[lo] == nums[lo - 1]:
+                while (
+                    lo < hi and nums[lo] == nums[lo - 1]
+                ):  # explain this part: skip duplicate elements to avoid repeating the same triplet
                     lo += 1
-                while lo < hi and nums[hi] == nums[hi + 1]:
+                while (
+                    lo < hi and nums[hi] == nums[hi + 1]
+                ):  # skip duplicate elements to avoid repeating the same triplet
                     hi -= 1
     return res
 
 
 def max_area(height: List[int]) -> int:
+    # explain in most easy words the problem and this soln bild thinking level wise from brute to optimal
+    # The problem is to find the maximum amount of water that can be contained between two lines.
+    # Brute force: check all pairs of lines (O(n^2)).
+    # Optimal: use two pointers starting at both ends and move the pointer with the shorter line inward (O(n)).
+    # explain neatly the brute force method: check all pairs of lines, calculate the area, and keep track of the maximum area found. This has a time complexity of O(n^2).
     """LC 11 (Medium). Max water container between two lines."""
     lo, hi = 0, len(height) - 1
     best = 0

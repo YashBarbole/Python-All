@@ -1,6 +1,6 @@
 # next round
 
-n, k = int(input().split())
+n, k = map(int, input().split())
 
 scores = list(
     map(int, input().split())
@@ -12,9 +12,7 @@ scores = list(
 # a participant advances if their score is at least as high as the k-th place score and greater than 0
 count = 0
 for score in scores:
-    if (
-        score >= scores[k - 1] and score > 0
-    ):  # explain: a participant advances if their score is at least as high as the k-th place score (scores[k-1]) and greater than 0
+    if score >= scores[k - 1] and score > 0:  # explain: a participant advances if their score is at least as high as the k-th place score (scores[k-1]) and greater than 0
         # if the condition is met, increment the count of participants advancing to the next round
         # explain with example: if scores = [5, 4, 3, 2, 1] and k = 3, then scores[k-1] = 3. A participant with score 4 will advance because 4 >= 3 and 4 > 0. A participant with score 2 will not advance because 2 < 3.
 

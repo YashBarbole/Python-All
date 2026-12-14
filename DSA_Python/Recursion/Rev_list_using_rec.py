@@ -1,9 +1,20 @@
 # rev list by recurison
+from asyncio import run
+
+
+from pdb import run
+
+
 def rev(nums, left, right):
     if left >= right:
         return
     nums[left], nums[right] = nums[right], nums[left]
     rev(nums, left + 1, right - 1)
+
+    12345
+
+    l=0
+    r=4
 
 
 nums = []
